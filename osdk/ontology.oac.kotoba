@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco8plantoperators.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8")
+  (:iri-base "https://itonami.cloud/ns/isco8-plant-operators#")
+
+  (class :isco8-plant-operators/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/operatorName :isco8-plant-operators/iscoSubgroup :isco8-plant-operators/qualificationState :isco8-plant-operators/registrationTimestamp :isco8-plant-operators/activeDuty])
+    (:invariant "Work, inspection, and correction history is append-only and never deleted; no action may remove or overwrite prior records.")
+    (:meaning "governance-invariant"))
+
+  (class :isco8-plant-operators/WorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/orderCode :isco8-plant-operators/taskDescription :isco8-plant-operators/hazardLevel :isco8-plant-operators/createdTimestamp :isco8-plant-operators/completed])
+    (:invariant "Dangerous-work decisions (hazardLevel >= 3) are made by humans only; robots and automation assist but never instruct dangerous work.")
+    (:meaning "safety-invariant"))
+
+  (class :isco8-plant-operators/MachineAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/assetTag :isco8-plant-operators/machineType :isco8-plant-operators/operationalStatus :isco8-plant-operators/lastInspection :isco8-plant-operators/runtimeHours])
+    (:invariant "Qualification is never asserted as simply 'qualified'; it must be one of four states: unverified, applying, valid, or not-required.")
+    (:meaning "qualification-invariant"))
+
+  (class :isco8-plant-operators/SafetyAdjudication
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/adjudicatorId :isco8-plant-operators/decision :isco8-plant-operators/rationale :isco8-plant-operators/adjudicationTimestamp :isco8-plant-operators/automationAssistUsed])
+    (:invariant "All objects must fall within ISCO-08 major group 8 (sub-groups 81–83); objects referencing out-of-scope occupational codes are rejected.")
+    (:meaning "domain-scope-invariant"))
+
+  (class :isco8-plant-operators/QualificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/previousState :isco8-plant-operators/currentState :isco8-plant-operators/transitionTimestamp :isco8-plant-operators/evidenceUrl :isco8-plant-operators/verified])
+    (:invariant "Every qualification transition and safety adjudication must carry evidence provenance (evidenceUrl or rationale) for auditability.")
+    (:meaning "audit-invariant"))
+
+  (class :isco8-plant-operators/InspectionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:isco8-plant-operators/DomainGovernedArtifact])
+    (:primary-key :isco8-plant-operators/entityId)
+    (:required [:isco8-plant-operators/entityId :isco8-plant-operators/inspectorId :isco8-plant-operators/findings :isco8-plant-operators/severity :isco8-plant-operators/loggedTimestamp :isco8-plant-operators/correctiveActionRequired])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only inspection entry for a machine asset or work order, never deleted, supporting audit and compliance."))
+
+  (relation :isco8-plant-operators/operatorWorkOrders
+    (:from :isco8-plant-operators/OperatorProfile)
+    (:to :isco8-plant-operators/WorkOrder)
+    (:foreign-key :isco8-plant-operators/entityId))
+
+  (relation :isco8-plant-operators/workOrderMachineAssets
+    (:from :isco8-plant-operators/WorkOrder)
+    (:to :isco8-plant-operators/MachineAsset)
+    (:foreign-key :isco8-plant-operators/entityId))
+
+  (relation :isco8-plant-operators/workOrderSafetyAdjudications
+    (:from :isco8-plant-operators/WorkOrder)
+    (:to :isco8-plant-operators/SafetyAdjudication)
+    (:foreign-key :isco8-plant-operators/entityId))
+
+  (relation :isco8-plant-operators/operatorQualificationRecords
+    (:from :isco8-plant-operators/OperatorProfile)
+    (:to :isco8-plant-operators/QualificationRecord)
+    (:foreign-key :isco8-plant-operators/entityId))
+
+  (relation :isco8-plant-operators/machineAssetInspectionLogs
+    (:from :isco8-plant-operators/MachineAsset)
+    (:to :isco8-plant-operators/InspectionLog)
+    (:foreign-key :isco8-plant-operators/entityId))
+
+  (action :isco8-plant-operators/register-operator-profile
+    (:target :isco8-plant-operators/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new operator profile with initial qualification state set to 'unverified' and activeDuty set to false."))
+
+  (action :isco8-plant-operators/transition-qualification-state
+    (:target :isco8-plant-operators/QualificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new qualification state transition record; never deletes prior records (append-only). Valid transitions: unverified→applying, applying→valid, applying→not-required, valid"))
+
+  (action :isco8-plant-operators/adjudicate-safety-decision
+    (:target :isco8-plant-operators/SafetyAdjudication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human adjudication for a dangerous-work authorization. Automation may assist but the decision field must be set by a human adjudicator."))
+
+  (action :isco8-plant-operators/log-machine-inspection
+    (:target :isco8-plant-operators/InspectionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an inspection log entry for a machine asset. Entries are append-only and never deleted."))
+
+  (action :isco8-plant-operators/complete-work-order
+    (:target :isco8-plant-operators/WorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a work order as completed. Requires that any associated SafetyAdjudication has a decision of 'approved' if hazardLevel is 3 or above."))
+
+)
