@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkOrder } from './WorkOrder.js';
+import type { Isco8ConceptNode } from './Isco8ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyAdjudication {
+export namespace Isco8CrosswalkEdge {
   export type PropertyKeys =
-    | 'adjudicationTimestamp'
-    | 'adjudicatorId'
-    | 'automationAssistUsed'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decision'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rationale'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly workOrder: $SingleLinkAccessor<WorkOrder>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdjudicationTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adjudicationTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AdjudicatorId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly adjudicatorId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AutomationAssistUsed'
-     */
-    readonly automationAssistUsed: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,21 +58,15 @@ export namespace SafetyAdjudication {
     /**
      *   property status: active
      *
-     *   display name: 'Decision'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decision: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,9 +82,33 @@ export namespace SafetyAdjudication {
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'MappingRelation'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace SafetyAdjudication {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyAdjudication, SafetyAdjudication.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8CrosswalkEdge, Isco8CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyAdjudication.Props = keyof SafetyAdjudication.Props,
-  > = $Osdk.Instance<SafetyAdjudication, OPTIONS, K>;
+    K extends keyof Isco8CrosswalkEdge.Props = keyof Isco8CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyAdjudication.Props = keyof SafetyAdjudication.Props,
+    K extends keyof Isco8CrosswalkEdge.Props = keyof Isco8CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyAdjudication extends $ObjectTypeDefinition {
+export interface Isco8CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyAdjudication';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyAdjudication.ObjectSet;
-    props: SafetyAdjudication.Props;
-    linksType: SafetyAdjudication.Links;
-    strictProps: SafetyAdjudication.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyAdjudication';
-    description: 'A human-made decision record for dangerous-work authorization; robots and automation assist but never instruct dangerous work.';
-    displayName: 'Safety Adjudication';
+    objectSet: Isco8CrosswalkEdge.ObjectSet;
+    props: Isco8CrosswalkEdge.Props;
+    linksType: Isco8CrosswalkEdge.Links;
+    strictProps: Isco8CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8 concepts to external registries.';
+    displayName: 'ISCO-8 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface SafetyAdjudication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      workOrder: $ObjectMetadata.Link<WorkOrder, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdjudicationTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      adjudicationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AdjudicatorId'
+       *   display name: 'ConceptNodeId'
        */
-      adjudicatorId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AutomationAssistUsed'
-       */
-      automationAssistUsed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,21 +193,15 @@ export interface SafetyAdjudication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Decision'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decision: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +217,33 @@ export interface SafetyAdjudication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'MappingRelation'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface SafetyAdjudication extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyAdjudication';
+    rid: 'ri.Isco8CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyAdjudication = {
+export const Isco8CrosswalkEdge = {
   type: 'object',
-  apiName: 'SafetyAdjudication',
+  apiName: 'Isco8CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyAdjudication',
+    rid: 'ri.Isco8CrosswalkEdge',
   },
-} satisfies SafetyAdjudication & { internalDoNotUseMetadata: { rid: string } } as SafetyAdjudication;
+} satisfies Isco8CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8CrosswalkEdge;
