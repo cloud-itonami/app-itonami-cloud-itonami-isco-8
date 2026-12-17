@@ -1,6 +1,6 @@
-export { InspectionLog } from './objects/InspectionLog.js';
-export { MachineAsset } from './objects/MachineAsset.js';
-export { OperatorProfile } from './objects/OperatorProfile.js';
-export { QualificationRecord } from './objects/QualificationRecord.js';
-export { SafetyAdjudication } from './objects/SafetyAdjudication.js';
-export { WorkOrder } from './objects/WorkOrder.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco8ConceptNode } from './objects/Isco8ConceptNode.js';
+export { Isco8CrosswalkEdge } from './objects/Isco8CrosswalkEdge.js';
+export { Isco8Receipt } from './objects/Isco8Receipt.js';
+export { Isco8SchemeEntry } from './objects/Isco8SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

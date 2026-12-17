@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkOrder } from './WorkOrder.js';
-import type { QualificationRecord } from './QualificationRecord.js';
+import type { Isco8SchemeEntry } from './Isco8SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorProfile {
+export namespace Isco8Receipt {
   export type PropertyKeys =
-    | 'activeDuty'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoSubgroup'
-    | 'operatorName'
-    | 'qualificationState'
-    | 'registrationTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly qualificationRecords: QualificationRecord.ObjectSet;
-    readonly workOrders: WorkOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveDuty'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeDuty: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IscoSubgroup'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iscoSubgroup: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'ReceiptId'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'QualificationState'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualificationState: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace OperatorProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorProfile, OperatorProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8Receipt, Isco8Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
-  > = $Osdk.Instance<OperatorProfile, OPTIONS, K>;
+    K extends keyof Isco8Receipt.Props = keyof Isco8Receipt.Props,
+  > = $Osdk.Instance<Isco8Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
+    K extends keyof Isco8Receipt.Props = keyof Isco8Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorProfile extends $ObjectTypeDefinition {
+export interface Isco8Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorProfile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorProfile.ObjectSet;
-    props: OperatorProfile.Props;
-    linksType: OperatorProfile.Links;
-    strictProps: OperatorProfile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorProfile';
-    description: 'A registered plant or machine operator within ISCO-08 major group 8, carrying qualification state and assigned work history.';
-    displayName: 'Operator Profile';
+    objectSet: Isco8Receipt.ObjectSet;
+    props: Isco8Receipt.Props;
+    linksType: Isco8Receipt.Links;
+    strictProps: Isco8Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8.';
+    displayName: 'ISCO-8 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      qualificationRecords: $ObjectMetadata.Link<QualificationRecord, true>;
-      workOrders: $ObjectMetadata.Link<WorkOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveDuty'
+       *   display name: 'CanonicalTargetId'
        */
-      activeDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoSubgroup'
+       *   display name: 'OntologyVerificationState'
        */
-      iscoSubgroup: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'ReceiptId'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualificationState'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'RootCid'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorProfile';
+    rid: 'ri.Isco8Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorProfile = {
+export const Isco8Receipt = {
   type: 'object',
-  apiName: 'OperatorProfile',
+  apiName: 'Isco8Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorProfile',
+    rid: 'ri.Isco8Receipt',
   },
-} satisfies OperatorProfile & { internalDoNotUseMetadata: { rid: string } } as OperatorProfile;
+} satisfies Isco8Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8Receipt;
